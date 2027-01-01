@@ -1,0 +1,27 @@
+---
+import '../styles/site.css';
+const { title, description = 'Projects, writing and photos.' } = Astro.props;
+const name = 'Your Name';
+const path = Astro.url.pathname;
+const nav = [['/', 'Directory'], ['/blog/', 'Blog'], ['/photos/', 'Photos'], ['/about/', 'About']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title ? `${title} | ${name}` : name}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;800&display=swap" />
+</head>
+<body>
+  <header>
+    <a class="name" href="/">{name}</a>
+    <nav>{nav.map(([href, label]) => (
+      <a href={href} aria-current={(href === '/' ? path === '/' : path.startsWith(href)) ? 'page' : undefined}>{label}</a>
+    ))}</nav>
+  </header>
+  <main><slot /></main>
+</body>
+</html>

@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+const byOrder = (a, b) => a.data.order - b.data.order;
+const projects = (await getCollection('projects')).sort(byOrder);
+const groups = (await getCollection('links')).sort(byOrder);
+---
+<Base>
+  <h1>Things I make, write and keep handy</h1>
+  <section class="section">
+    <h2>Projects</h2>
+    <ul class="list">{projects.map((p) => (
+      <li><a href={`/projects/${p.id}/`}>{p.data.title}</a><span>{p.data.summary}</span></li>
+    ))}</ul>
+  </section>
+  {groups.map((g) => (
+    <section class="section">
+      <h2>{g.data.title}</h2>
+      <ul class="list">{g.data.links.map((l) => (
+        <li><a href={l.url}>{l.name}</a><span>{l.note}</span></li>
+      ))}</ul>
+    </section>
+  ))}
+</Base>
